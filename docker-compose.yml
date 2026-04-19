@@ -1,0 +1,15 @@
+services:
+  agent-os:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: vadgr/agent-os:latest
+    environment:
+      - SCREEN_GEOMETRY=1920x1080x24
+      - VNC_ENABLE=${VNC_ENABLE:-0}
+    ports:
+      - "8000:8000"   # MCP (SSE)
+      - "5900:5900"   # Optional VNC (enable via VNC_ENABLE=1)
+    volumes:
+      - ./work:/work
+    restart: unless-stopped
